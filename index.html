@@ -26,7 +26,7 @@ input[type=range]{accent-color:var(--blue);height:22px}
 .chip,.btn{font-family:'Fredoka','Trebuchet MS',sans-serif;cursor:pointer;transition:transform .08s,box-shadow .08s,filter .12s}
 .chip{padding:6px 13px;font-size:14px;font-weight:500;background:var(--field);color:var(--ink);border:2px solid var(--line);border-radius:999px;box-shadow:0 3px 0 var(--line)}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
-.chip.on{background:var(--blue);border-color:var(--bluec);color:#fff;box-shadow:0 3px 0 var(--bluec)}
+.chip.cur{background:var(--green);border-color:#2b7d50;color:#fff;box-shadow:0 3px 0 #2b7d50}.chip.on{background:var(--blue);border-color:var(--bluec);color:#fff;box-shadow:0 3px 0 var(--bluec)}
 .seg{display:flex;gap:8px;margin-top:14px}.seg button{flex:1;padding:10px 6px;font:600 15px 'Fredoka','Trebuchet MS',sans-serif;cursor:pointer;color:var(--blue);background:var(--field);border:2px solid var(--blue);border-radius:14px;box-shadow:0 4px 0 var(--bluec);transition:transform .08s,box-shadow .08s}.seg button.on{background:var(--blue);color:#fff;border-color:var(--bluec)}.seg button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--bluec)}
 .help{margin-left:6px;padding:3px 10px;font:600 13px 'Fredoka','Trebuchet MS',sans-serif;color:var(--blue);background:var(--field);border:2px solid var(--blue);border-radius:999px;cursor:pointer;vertical-align:middle}.help:hover{background:var(--blue);color:#fff}
 #tkb{position:fixed;inset:0;z-index:9998;background:transparent}
@@ -36,6 +36,49 @@ input[type=range]{accent-color:var(--blue);height:22px}
 #tkt p{margin:0;font:600 14px/1.4 'Nunito','Trebuchet MS',sans-serif}
 #tkt .tf{display:flex;align-items:center;gap:8px;margin-top:12px}#tkt .tf span{flex:1;font:600 12px 'Fredoka',sans-serif;color:var(--mute)}
 #tkt button{font:600 14px 'Fredoka','Trebuchet MS',sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer;border:2px solid var(--blue);background:var(--field);color:var(--blue)}#tkt button.go{background:var(--blue);color:#fff;border-color:var(--bluec)}#tkt button.sk{border-color:transparent;color:var(--mute);padding:6px 4px}
+
+/* ---- touch layout: settings sheet, left rail, bottom action bar ---- */
+#tui,#sheetbar{display:none}
+body.touch .app{display:block;position:absolute;inset:0;height:auto}
+body.touch .vp{position:absolute;inset:0;height:auto;flex:none}
+body.touch .panel{display:none;position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-height:50vh;z-index:40;border-left:0;border-top:6px solid var(--yellow);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.28);padding-top:0}
+body.touch .panel.open{display:block}
+body.touch .panel h1,body.touch #modes,body.touch #lya,body.touch #lyf{display:none}
+body.touch #sheetbar{display:flex;position:sticky;top:0;z-index:2;align-items:center;justify-content:space-between;padding:10px 0 8px;background:var(--panel);font:700 17px 'Fredoka',sans-serif;color:var(--blue)}
+#sheetx{font:600 15px 'Fredoka',sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--bluec);background:var(--blue);color:#fff;cursor:pointer}
+body.touch #tui{display:block;position:fixed;inset:0;pointer-events:none;z-index:30}
+#tui button{pointer-events:auto;font-family:'Fredoka','Trebuchet MS',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ttop{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ttop .seg{margin:0;flex:1;max-width:340px;pointer-events:auto}#ttop .seg button{padding:8px 4px;font-size:14px}
+#ttop .help{margin:0;padding:6px 12px;font-size:13px}
+#tstat{position:absolute;left:8px;right:8px;top:calc(56px + env(safe-area-inset-top));max-height:2.9em;overflow:hidden;font:700 12px/1.4 'Nunito',sans-serif;color:var(--ink);text-shadow:0 0 3px var(--panel),0 0 3px var(--panel),0 0 6px var(--panel);margin-left:76px}
+#trail{position:absolute;left:8px;top:50%;transform:translateY(calc(-50% - 34px));display:flex;flex-direction:column;gap:7px}
+#trail button{width:62px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--blue);background:var(--panel);border:2px solid var(--blue);border-radius:14px;box-shadow:0 3px 0 var(--bluec)}
+#trail button b{font-size:21px;line-height:1.1}
+#trail button.on{background:var(--blue);color:#fff;border-color:var(--bluec)}
+#toast{position:absolute;left:84px;right:8px;bottom:calc(172px + env(safe-area-inset-bottom));padding:9px 14px;font:700 13px/1.35 'Nunito',sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--yellow);border-radius:14px;box-shadow:0 3px 0 var(--line);opacity:0;transition:opacity .25s}
+#toast.show{opacity:1}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:6px solid var(--yellow);pointer-events:auto;box-sizing:border-box}
+#bar button{flex:1;min-width:0;min-height:54px;padding:6px 2px;font-size:14px;font-weight:600;border-radius:16px;border:2px solid var(--blue);background:var(--field);color:var(--blue);box-shadow:0 4px 0 var(--bluec)}
+#bar button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bluec)}
+#bar .b3{flex:2.4;font-size:17px;white-space:nowrap;background:var(--green);border-color:#2b7d50;color:#fff;box-shadow:0 4px 0 #2b7d50}
+#bar .b4{background:var(--yellow);border-color:#c28f00;color:#4a3500;box-shadow:0 4px 0 #c28f00}
+#bar .b5{background:var(--red);border-color:var(--accd);color:#fff;box-shadow:0 4px 0 var(--accd)}
+#bar .b1{font-size:12.5px}
+#qw{position:absolute;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));display:none}
+#qs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;pointer-events:auto;padding:6px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#qw .qa{position:absolute;top:6px;bottom:8px;width:34px;display:none;align-items:center;justify-content:center;padding:0;font:700 30px/1 'Fredoka',sans-serif;color:#fff;background:var(--blue);border:2px solid var(--bluec);box-shadow:0 3px 0 var(--bluec);z-index:2}
+#qL{left:0;border-radius:16px 6px 6px 16px}#qR{right:0;border-radius:6px 16px 16px 6px;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+#qs::-webkit-scrollbar{display:none}
+.qc{flex:0 0 auto;min-width:140px;scroll-snap-align:start;background:var(--panel);border:2px solid var(--blue);border-radius:16px;box-shadow:0 3px 0 var(--bluec);padding:7px 11px 9px;box-sizing:border-box}
+.qc .ql{display:flex;justify-content:space-between;gap:8px;font:600 12px 'Fredoka',sans-serif;color:var(--ink);white-space:nowrap}
+.qc output{color:var(--mute);font-weight:500;float:none}
+.qc select{width:196px;max-width:70vw;margin-top:4px;padding:6px 8px;font-size:13px;border-radius:10px}
+.qc input[type=range]{width:100%;margin:6px 0 0;touch-action:none;height:26px}
+@media (min-width:700px){body.touch .panel{left:auto;right:0;top:0;width:370px;max-height:none;border-top:0;border-left:6px solid var(--yellow);border-radius:22px 0 0 22px;box-shadow:-10px 0 30px rgba(0,0,0,.25);padding-left:20px;padding-right:20px}#tstat{right:390px}#toast{right:390px}}
+#bar .bl,#bar .bs{display:none}
+body.lm #bar .bl{display:block}body:not(.lm) #bar .bs{display:block}
 .chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .btn{width:100%;margin-top:12px;padding:12px;font-size:16px;font-weight:600;border:0;border-radius:16px;background:var(--acc);color:var(--accink);box-shadow:0 5px 0 var(--accd)}
 .btn:hover{filter:brightness(1.06)}
@@ -52,9 +95,9 @@ details[open]>summary{margin-bottom:4px}
 </style></head><body>
 <div class="app">
 <div class="vp" id="vp"></div>
-<aside class="panel">
+<aside class="panel" id="panel"><div id="sheetbar"><button type="button" id="sheetx">Done ✓</button><span>Settings</span></div>
 <h1><span class="r">Tracks</span><span class="d">-</span><span class="y">A</span><span class="d">-</span><span class="g">Million</span> 🚂</h1>
-<p class="sub">Wooden Toy Train Track Creator! <button type="button" id="tour" class="help" aria-label="Show the tutorial">? Tour</button></p>
+<p class="sub">Wooden Toy Train Track Creator! <button type="button" id="tour" class="help" aria-label="Show the tutorial">? Tour</button><button type="button" id="uitog" class="help">Touch layout</button></p>
 <div class="seg" id="modes"><button type="button" id="mdS" class="on">Single piece</button><button type="button" id="mdT">Track Builder</button></div>
 <input id="lym" type="checkbox" hidden>
 <label>Shape<select id="shp"><option value="S">Straight</option><option value="C">Curve</option><option value="F">Free curve</option><option value="P">Pier (track support)</option><option value="U">Tunnel / covered bridge</option><option value="Y">Y switch (3 ends)</option></select></label>
@@ -77,6 +120,7 @@ details[open]>summary{margin-bottom:4px}
 <label>Right end<select id="eb"></select></label>
 <label>Grooves<select id="grv"><option value="T">Top only</option><option value="B">Top and bottom</option></select></label>
 <label>Rise <output id="hv"></output><input id="rise" type="range" min="-200" max="200" step="1" value="0"></label>
+<label><input id="lyp" type="checkbox" checked> Auto piers under raised track</label>
 <label>Easing<select id="eas"><option value="1">Smooth ends</option><option value="0">Straight ramp</option></select></label>
 <label>Support under ramp<select id="sup"><option value="0">None</option><option value="1">Tapered (no slicer supports)</option><option value="2">Full width</option></select></label>
 <label><input id="snp" type="checkbox" checked> Snap dragging to standard sizes</label>
@@ -86,7 +130,7 @@ details[open]>summary{margin-bottom:4px}
 <label>Train speed <output id="tsv">120 mm/s</output><input id="tsp" type="range" min="20" max="400" step="10" value="120"></label>
 <label><input id="tfl" type="checkbox" checked> Camera follows train</label>
 <label><input id="tsn" type="checkbox" checked> Train sounds</label>
-<button class="chip" id="toot" type="button" style="margin-top:8px">Toot!</button><div class="chips"><button class="chip" id="lyu" type="button">Undo</button><button class="chip" id="lyx" type="button">Clear</button></div><label><input id="lyp" type="checkbox"> Auto piers under raised track</label><p class="note" id="lys"></p><div id="lyl" class="note"></div></div>
+<button class="chip" id="toot" type="button" style="margin-top:8px">Toot!</button><div class="chips"><button class="chip" id="lyu" type="button">Undo</button><button class="chip" id="lyx" type="button">Clear</button></div><p class="note" id="lys"></p><div id="lyl" class="note"></div></div>
 <details id="fit"><summary>Connector fit</summary>
 <label>Fit clearance <output id="cv"></output><input id="clr" type="range" min="0" max="0.4" step="0.05" value="0.15"></label>
 <label>Peg head diameter <output id="hdv"></output><input id="hd" type="range" min="10" max="14" step="0.1" value="11.5"></label>
@@ -108,12 +152,28 @@ details[open]>summary{margin-bottom:4px}
 <div id="msg" role="status"></div>
 <p class="note">Files download as a zip with the STL inside. Clearance only changes the peg head and socket cavity. The neck and throat keep their loose play on purpose.</p>
 </aside></div>
+<div id="tui">
+ <div id="ttop"><div class="seg"><button type="button" id="tmS" class="on">Single piece</button><button type="button" id="tmT">Track Builder</button></div><button type="button" class="help" id="texp">⤓ Export</button></div>
+ <div id="tstat"></div>
+ <div id="trail"><button type="button" data-s="S"><b>━</b>Straight</button><button type="button" data-s="C"><b>◜</b>Curve</button><button type="button" data-s="F"><b>∿</b>Free</button><button type="button" data-s="Y"><b>Y</b>Switch</button><button type="button" data-s="U"><b>⌂</b>Tunnel</button><button type="button" data-s="P"><b>▮</b>Pier</button></div>
+ <div id="qw"><button type="button" id="qL" aria-label="Scroll settings left">‹</button><div id="qs"></div><button type="button" id="qR" aria-label="Scroll settings right">›</button></div>
+ <div id="toast"></div>
+ <div id="bar">
+  <button type="button" id="bSet" class="b1">⚙ Settings</button>
+  <button type="button" id="bUndo" class="bl b2">↶ Undo</button>
+  <button type="button" id="bAdd" class="bl b3">＋ Add piece</button>
+  <button type="button" id="bFin" class="bl b4">Finish</button>
+  <button type="button" id="bRun" class="bl b5">▶ Train</button>
+  <button type="button" id="bPlate" class="bs b2">＋ Plate</button>
+  <button type="button" id="bExp" class="bs b3">Export STL</button>
+ </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
 const P={H:12,HW:8.25,NECK:5,NL:6.25,HEAD:11.5,THROAT:6.5,TL:5,CAV:13,GC:13,GW:6,GD:3,GCH:1.75,OCH:1.25};
-const st={L:144,A:'M',B:'F',c:0.15,G:'T',T:'S',R:202,ang:45,D:1,F:{k1:70,ex:216,ey:60,qx:146,qy:60},H:0,E:1,S:0,LY:[],LM:false};
+const st={L:144,A:'M',B:'F',c:0.15,G:'T',T:'S',R:202,ang:45,D:1,F:{k1:70,ex:216,ey:60,qx:146,qy:60},H:0,E:1,S:0,LY:[],SEL:{i:-1,ex:0},LM:false};
 const pc=()=>{const p=pc0();if(st.H&&st.T!=='U'&&st.T!=='Y'){p.H=st.H;p.F=Math.min(30,p.L/3);p.E=st.E;p.S=st.S}if(st.T==='U')p.U={TS:st.TS,TH:st.TH,TW:st.TW};return p};
 const pc0=()=>{if(st.T==='Y'){const th=Math.min(90,st.ang);return{T:'Y',S:st.YS,T2:st.YT,R:st.R,D:st.D,th,ea:st.A,eb:st.B,ec:st.EC,cont:st.CONT,L:st.YS+(st.CONT?st.R*th*Math.PI/180:st.YT)}}if(st.T==='C')return{T:'C',R:st.R,D:st.D,L:st.R*st.ang*Math.PI/180};
  if(st.T==='F'){const p={T:'F',b:st.F,L:0},f=frames(p,64);let L=0;for(let i=1;i<f.length;i++)L+=Math.hypot(f[i].x-f[i-1].x,f[i].y-f[i-1].y);p.L=L;return p}
@@ -130,13 +190,18 @@ function fAt0(p,t){if(p.T==='Y'){const s=p.L*t,S=p.S;if(s<=S||!p.cont)return{x:s
  return{x:a*P[0][0]+c*P[1][0]+d*P[2][0]+e*P[3][0],y:a*P[0][1]+c*P[1][1]+d*P[2][1]+e*P[3][1],h:Math.atan2(D(1),D(0))}}
  const s=p.L*t;let x=s,y=0,h=0;if(p.T==='C'){h=p.D*s/p.R;x=p.D*p.R*Math.sin(h);y=p.D*p.R*(1-Math.cos(h))}return{x,y,h}}
 function frames(p,N){return Array.from({length:N+1},(_,i)=>fAt(p,i/N))}
-function buildLayout(cur){let po={x:0,y:0,h:0,z:0};const add=(gs,m,dz)=>{const g=new THREE.Group();gs.forEach(x=>g.add(new THREE.Mesh(x,m)));g.rotation.z=po.h;g.position.set(po.x,po.y,po.z+(dz||0));grp.add(g)},adv=p=>{const e=fAt(p,1),q=W(po,e.x,e.y);po={x:q[0],y:q[1],h:po.h+e.h,z:po.z+(e.z||0)}};
- let tl=0;st.LY.forEach((p,i)=>{add(PG(p),i%2?mat2:mat,p.H<0?p.H:0);adv(p);tl+=p.L});
- const dist=Math.hypot(po.x,po.y);let dh=((po.h*180/Math.PI)%360+360)%360;if(dh>180)dh-=360;
- $('lys').textContent=!st.LY.length?'Empty. Set up a piece above, then add it. The teal ghost shows where the next piece goes.':st.LY.length+' pieces, '+Math.round(tl)+' mm of track. '+(dist<1.5&&Math.abs(dh)<.5&&Math.abs(po.z)<1?'Loop closed.':'Open: gap '+Math.round(dist)+' mm, heading off '+dh.toFixed(1)+'°, height off '+Math.round(po.z)+' mm.')+(st.A===st.B?' Ends are the same type, so pieces will not connect.':'')+' The end settings apply to the next piece only.'+(st.LP?' '+pierPlan().length+' auto piers.':'');
- $('lyl').innerHTML=st.LY.map((p,i)=>`${i+1}. ${p.T==='C'?'Curve '+(p.D>0?'left ':'right ')+Math.round(p.L/p.R*180/Math.PI)+'°':p.T==='Y'?'Y switch':p.T==='F'?'Free curve':p.U?'Tunnel '+Math.round(p.L):'Straight '+Math.round(p.L)}${p.H?' +'+p.H+' mm':''} <button class="chip" data-i="${i}" type="button">Remove</button>`).join('<br>');
- pierPlan().forEach(ps=>{const g=new THREE.Group();pierGeos(Math.round(ps.z)).forEach(x=>{x.translate(-st.PL/2,0,0);g.add(new THREE.Mesh(x,pmat))});g.rotation.z=ps.h;g.position.set(ps.x,ps.y,0);grp.add(g)});add(PG(cur),gmat,cur.H<0?cur.H:0);
- if(!drag){const nt=new THREE.Box3().setFromObject(grp.children[grp.children.length-1]).getCenter(new THREE.Vector3());cam.position.add(nt.clone().sub(ctl.target));ctl.target.copy(nt)}}
+function buildLayout(cur){fixSel();const L=st.LY,PS=layoutPoses(L),K=kids(L),sp=selPose(),SL=st.SEL;
+ let tl=0;L.forEach((p,i)=>{const s=PS[i].s,g=new THREE.Group();PG(p).forEach(x=>g.add(new THREE.Mesh(x,i%2?mat2:mat)));g.rotation.z=s.h;g.position.set(s.x,s.y,s.z+(p.H<0?p.H:0));grp.add(g);tl+=p.L});
+ let dh=((sp.h*180/Math.PI)%360+360)%360;if(dh>180)dh-=360;const dist=Math.hypot(sp.x,sp.y);
+ const free=[];L.forEach((p,i)=>{[0,1].forEach(ex=>{if(ex&&p.T!=='Y')return;if(K[i][ex]>=0)return;const e=PS[i].e[ex],h=((e.h*180/Math.PI)%360+360)%360;free.push({i,ex,e,closed:Math.hypot(e.x,e.y)<1.5&&(h<.5||h>359.5)&&Math.abs(e.z)<1})});});
+ const open=free.filter(q=>!q.closed).length;
+ $('lys').textContent=!L.length?'Empty. Set up a piece above, then add it. The teal ghost shows where the next piece goes.':L.length+' pieces, '+Math.round(tl)+' mm of track. '+(open===0?'Loop closed.':open+' open end'+(open>1?'s':'')+'. Building from the highlighted end'+(L.length&&open>1?' (click a blue dot or a Build button to pick another)':'')+': '+Math.round(dist)+' mm from the start, heading off '+dh.toFixed(1)+'°, height '+Math.round(sp.z)+' mm.')+(st.A===st.B?' Ends are the same type, so pieces will not connect.':'')+' The end settings apply to the next piece only.'+(st.LP?' '+pierPlan().length+' auto piers.':'');
+ const nm=p=>p.T==='C'?'Curve '+(p.D>0?'left ':'right ')+Math.round(p.L/p.R*180/Math.PI)+'°':p.T==='Y'?(p.rv?'Y merge':'Y switch'):p.T==='F'?'Free curve':p.U?'Tunnel '+Math.round(p.L):'Straight '+Math.round(p.L);
+ $('lyl').innerHTML=L.map((p,i)=>{const b=ex=>K[i][ex]<0?` <button class="chip${SL.i===i&&SL.ex===ex?' cur':''}" data-b="${i},${ex}" type="button">${p.T==='Y'&&!p.rv?(ex?'Branch end':'Main end'):'Build here'}</button>`:'';return `${i+1}. ${nm(p)}${p.H?' '+(p.H>0?'+':'')+p.H+' mm':''} <button class="chip" data-i="${i}" type="button">Remove</button>${b(0)}${p.T==='Y'?b(1):''}`}).join('<br>');
+ free.forEach(q=>{const sel=SL.i===q.i&&SL.ex===q.ex,m=new THREE.Mesh(new THREE.SphereGeometry(sel?8:5.5,20,12),new THREE.MeshBasicMaterial({color:sel?0x3fa66b:0x2f78d6,depthTest:false}));m.renderOrder=3;m.position.set(q.e.x,q.e.y,q.e.z+9);grp.add(m);xm.push({m,i:q.i,ex:q.ex})});
+ pierPlan().forEach(ps=>{const g=new THREE.Group();pierGeos(Math.round(ps.z)).forEach(x=>{x.translate(-st.PL/2,0,0);g.add(new THREE.Mesh(x,pmat))});g.rotation.z=ps.h;g.position.set(ps.x,ps.y,0);grp.add(g)});
+ const gg=new THREE.Group();PG(cur).forEach(x=>gg.add(new THREE.Mesh(x,gmat)));gg.rotation.z=sp.h;gg.position.set(sp.x,sp.y,sp.z+(cur.H<0?cur.H:0));grp.add(gg);
+ if(!drag){const nt=new THREE.Box3().setFromObject(gg).getCenter(new THREE.Vector3());cam.position.add(nt.clone().sub(ctl.target));ctl.target.copy(nt)}}
 function PG(p){return pieceGeos(p,p.ea||st.A,p.eb||st.B,st.c).concat(p.U?tunnelGeos({L:p.L,TS:p.U.TS,TH:p.U.TH,TW:p.U.TW}):[])}
 function tunnelGeos(p){p=p||{L:st.L,TS:st.TS,TH:st.TH,TW:st.TW};const L=p.L,Hc=p.TH,W=p.TW,t=4,a=W/2+t,H=12+Hc,out=[],fr=frames({T:'S',L:L},1);
  const B=p=>{let s=0;p.forEach((q,i)=>{const r=p[(i+1)%p.length];s+=q[0]*r[1]-r[0]*q[1]});return sweep(s<0?p.slice().reverse():p,fr)};
@@ -162,7 +227,23 @@ function tunnelGeos(p){p=p||{L:st.L,TS:st.TS,TH:st.TH,TW:st.TW};const L=p.L,Hc=p
   out.push(B([[a,H-2],...to.R,to.apex,...to.R.slice().reverse().map(q=>[-q[0],q[1]]),[-a,H-2],[-ri,H-2],...ti.R.map(q=>[-q[0],q[1]]),ti.apex,...ti.R.slice().reverse(),[ri,H-2]]))}
  return out}
 let gp={x:0,y:0,h:0,z:0};
-function layoutPose(){let po={x:0,y:0,h:0,z:0};st.LY.forEach(p=>{const e=fAt(p,1),q=W(po,e.x,e.y);po={x:q[0],y:q[1],h:po.h+e.h,z:po.z+(e.z||0)}});return po}
+// ---- layout tree: every piece has a parent (pa) and the parent's exit it hangs from (ex: 0 = main end, 1 = a Y's other branch)
+function yBr(p,t){const S=p.S,Lb=S+(p.cont?p.T2:p.R*p.th*Math.PI/180),s=Lb*t;if(p.cont||s<=S)return{x:s,y:0,h:0};const u=s-S,h=p.D*u/p.R;return{x:S+p.D*p.R*Math.sin(h),y:p.D*p.R*(1-Math.cos(h)),h}}
+function pLen(p,ex){return ex&&p.T==='Y'?p.S+(p.cont?p.T2:p.R*p.th*Math.PI/180):p.L}
+function fE(p,t,ex){if(ex&&p.T==='Y'){const f=yBr(p,t);f.z=0;return f}return fAt(p,t)}
+function layoutPoses(L){const O={x:0,y:0,h:0,z:0},out=[];L.forEach(p=>{
+ if(p.rv){const A=out[p.pa].e[p.ex||0],e0=fAt(p,1),Fh=A.h+Math.PI-e0.h,v=W({x:0,y:0,h:Fh},e0.x,e0.y),F={x:A.x-v[0],y:A.y-v[1],h:Fh,z:A.z},b=yBr(p,1),bw=W(F,b.x,b.y);
+  out.push({s:F,pe:A,e:[{x:F.x,y:F.y,h:Fh+Math.PI,z:F.z},null],bx:{x:bw[0],y:bw[1],h:Fh+b.h,z:F.z}});return}
+ const s=p.pa>=0?out[p.pa].e[p.ex||0]:O,xx=ex=>{const e=fE(p,1,ex),q=W(s,e.x,e.y);return{x:q[0],y:q[1],h:s.h+e.h,z:s.z+(e.z||0)}};out.push({s,e:[xx(0),p.T==='Y'?xx(1):null]})});return out}
+// kids: which piece sits on each exit. A merge Y (rv) also uses up the exit it is joined to (jn). noJoin = real children only.
+function kids(L,noJoin){const K=L.map(()=>[-1,-1]);L.forEach((p,i)=>{if(p.pa>=0)K[p.pa][p.ex||0]=i;if(!noJoin&&p.jn){K[p.jn.i][p.jn.ex||0]=i;if(p.rv)K[i][1]=p.jn.i}});return K}
+function endType(p,ex){return p.rv?(ex?null:(p.ea||st.A)):(ex?(p.ec||st.EC):(p.eb||st.B))}
+function defaultSel(){const L=st.LY,K=kids(L);for(let i=L.length-1;i>=0;i--){if(K[i][0]<0)return{i,ex:0};if(L[i].T==='Y'&&K[i][1]<0)return{i,ex:1}}return{i:-1,ex:0}}
+function fixSel(){const L=st.LY,S=st.SEL;if(!L.length){st.SEL={i:-1,ex:0};return}const K=kids(L);if(!S||S.i<0||S.i>=L.length||(S.ex===1&&L[S.i].T!=='Y')||K[S.i][S.ex]>=0)st.SEL=defaultSel()}
+function selPose(){fixSel();const S=st.SEL;return S.i<0?{x:0,y:0,h:0,z:0}:layoutPoses(st.LY)[S.i].e[S.ex]}
+function layoutPose(){return selPose()}
+function attach(pcs){fixSel();const n=st.LY.length;return pcs.map((p,k)=>({...p,pa:k?n+k-1:st.SEL.i,ex:k?0:st.SEL.ex}))}
+
 function toShapes(tree){const out=[],V=c=>c.Contour().map(q=>new THREE.Vector2(q.X/1000,q.Y/1000)),walk=n=>n.Childs().forEach(c=>{if(c.IsHole())return;const s=new THREE.Shape(V(c));s.raw=[V(c),c.Childs().map(h=>V(h))];c.Childs().forEach(h=>{s.holes.push(new THREE.Path(V(h)));walk(h)});out.push(s)});walk(tree);return out}
 function refineTris(V,T,L){for(let pass=0;pass<14;pass++){const mid=new Map();let any=false;
   const sp=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(!mid.has(k)){const p=V[a],q=V[b];if(Math.hypot(p[0]-q[0],p[1]-q[1])>L){mid.set(k,V.length);V.push([(p[0]+q[0])/2,(p[1]+q[1])/2]);any=true}else mid.set(k,-1)}return mid.get(k)};
@@ -222,10 +303,10 @@ function plRender(){$('plt').innerHTML=PL.map((e,i)=>`${i+1}. ${e.n} \u00d7${e.q
  if(!PL.length){$('pls').textContent='Nothing on the plate yet.';return}
  const p=plan();$('pls').textContent=p.n+' items on '+p.plates.length+' plate'+(p.plates.length>1?'s':'')+' ('+$('bx').value+' x '+$('by').value+' mm).'+(p.over?' '+p.over+' item(s) are larger than the bed.':'')}
 const TR={on:false,s:0,dir:1,path:null,dirty:true,units:[],tail:50,g:new THREE.Group()};
-function trackPath(){const pts=[],bs=[];let po={x:0,y:0,h:0,z:0},s=0;
- st.LY.forEach(p=>{const n=Math.max(2,Math.ceil(p.L/4));for(let i=0;i<=n;i++){if(i===0&&pts.length)continue;const e=fAt(p,i/n),q=W(po,e.x,e.y),pt={x:q[0],y:q[1],h:po.h+e.h,z:po.z+(e.z||0)};if(pts.length){const a=pts[pts.length-1];s+=Math.hypot(pt.x-a.x,pt.y-a.y)}pt.s=s;pts.push(pt)}bs.push(s);
-  const e=fAt(p,1),q=W(po,e.x,e.y);po={x:q[0],y:q[1],h:po.h+e.h,z:po.z+(e.z||0)}});
- const hd=((po.h*180/Math.PI)%360+360)%360;return{pts,L:s,b:bs,closed:Math.hypot(po.x,po.y)<1.5&&(hd<.5||hd>359.5)&&Math.abs(po.z)<1}}
+function routeOf(L){const K=kids(L,true),r=[];if(!L.length)return r;let i=0;while(i>=0){const ex=K[i][0]>=0?0:(L[i].T==='Y'&&K[i][1]>=0?1:0);r.push({i,ex});i=K[i][ex]}return r}
+function trackPath(){const L=st.LY,PS=layoutPoses(L),R=routeOf(L),pts=[],bs=[];let s=0;
+ R.forEach(({i,ex})=>{const p=L[i],so=PS[i].s,n=Math.max(2,Math.ceil(pLen(p,ex)/4));for(let k=0;k<=n;k++){if(k===0&&pts.length)continue;const e=fE(p,p.rv?1-k/n:k/n,ex),q=W(so,e.x,e.y),pt={x:q[0],y:q[1],h:so.h+e.h+(p.rv?Math.PI:0),z:so.z+(e.z||0)};if(pts.length){const a=pts[pts.length-1];s+=Math.hypot(pt.x-a.x,pt.y-a.y)}pt.s=s;pts.push(pt)}bs.push(s)});
+ const la=R[R.length-1],po=PS[la.i].e[la.ex],hd=((po.h*180/Math.PI)%360+360)%360;return{pts,L:s,b:bs,closed:Math.hypot(po.x,po.y)<1.5&&(hd<.5||hd>359.5)&&Math.abs(po.z)<1}}
 function pathAt(pa,s){s=Math.max(0,Math.min(pa.L,s));let lo=0,hi=pa.pts.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(pa.pts[m].s<=s)lo=m;else hi=m}const a=pa.pts[lo],b=pa.pts[hi],t=b.s>a.s?(s-a.s)/(b.s-a.s):0;return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t,h:a.h+(b.h-a.h)*t}}
 function clearTrain(){TR.on=false;TR.units=[];while(TR.g.children.length)TR.g.remove(TR.g.children[0]);$('lyt').textContent='Run train'}
 function mkUnit(k,col){const g=new THREE.Group(),M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55}),
@@ -252,55 +333,94 @@ function clack(){try{const t=_ac.currentTime+Math.random()*.01,f=2400+Math.rando
 function toot(){try{sndInit();if(!_ac||!snd.g)return;const t=_ac.currentTime;[523,784].forEach(f=>{const o=_ac.createOscillator(),g=_ac.createGain(),l=_ac.createOscillator(),lg=_ac.createGain();o.type='triangle';o.frequency.value=f;l.frequency.value=6;lg.gain.value=f*.012;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.04);g.gain.setValueAtTime(.22,t+.55);g.gain.exponentialRampToValueAtTime(.0001,t+.95);o.connect(g);g.connect(snd.g);o.start(t);l.start(t);o.stop(t+1);l.stop(t+1)})}catch(_){}}
 function crossed(sa,sb,b,L,closed){const d=sb-sa;if(!d)return false;if(!closed)return d>0?(sa<=b&&b<sb):(sb<=b&&b<sa);const x=d>0?(((b-sa)%L)+L)%L:(((sa-b)%L)+L)%L;return x<Math.abs(d)}
 let finN=0;
-function finishTrack(){if(!st.LY.length)return'Add at least one piece first.';
- const D=Math.PI/180,R=st.R,po=layoutPose(),hd=((po.h/D)%360+360)%360,m=Math.round(hd/45)*45,r=m-hd,pre=Math.abs(r)>.05;
- let dh=hd>180?hd-360:hd;if(Math.hypot(po.x,po.y)<1.5&&Math.abs(dh)<.5&&Math.abs(po.z)<1)return'The track is already closed.';
- const arc=(p,s,a)=>({x:p.x+R*s*(Math.sin(p.h+s*a)-Math.sin(p.h)),y:p.y-R*s*(Math.cos(p.h+s*a)-Math.cos(p.h)),h:p.h+s*a,z:p.z}),
-  P1=pre?arc(po,Math.sign(r),Math.abs(r)*D):po,z=po.z,need=60+(st.E?1.5:1)*z,sq=[[]];
+function freeExits(){const L=st.LY,PS=layoutPoses(L),K=kids(L),out=[];L.forEach((p,i)=>[0,1].forEach(ex=>{if(ex&&p.T!=='Y')return;if(K[i][ex]>=0)return;const e=PS[i].e[ex];if(!e)return;const h=((e.h*180/Math.PI)%360+360)%360;out.push({i,ex,e,closed:Math.hypot(e.x,e.y)<1.5&&(h<.5||h>359.5)&&Math.abs(e.z)<1})}));return out}
+// all ways to get from pose po to pose tg (position, travel heading, height) with straights and 45° arcs, cheapest first
+function connect(po,tg){const D=Math.PI/180,R=st.R,hd=((po.h/D)%360+360)%360,m=Math.round(hd/45)*45,r=m-hd,pre=Math.abs(r)>.05,ht=((tg.h/D)%360+360)%360,mt=Math.round(ht/45)*45,rt=ht-mt,post=Math.abs(rt)>.05,
+  arc=(p,s,a)=>({x:p.x+R*s*(Math.sin(p.h+s*a)-Math.sin(p.h)),y:p.y-R*s*(Math.cos(p.h+s*a)-Math.cos(p.h)),h:p.h+s*a,z:p.z}),
+  P1=pre?arc(po,Math.sign(r),Math.abs(r)*D):po,T2=post?(q=>({x:q.x,y:q.y,h:q.h+Math.PI,z:tg.z}))(arc({x:tg.x,y:tg.y,h:tg.h+Math.PI,z:tg.z},-Math.sign(rt),Math.abs(rt)*D)):tg,
+  dz=tg.z-po.z,adz=Math.abs(dz),need=60+(st.E?1.5:1)*adz,sq=[[]];
  for(let n=1;n<=5;n++)for(let i=0;i<1<<n;i++)sq.push(Array.from({length:n},(_,j)=>(i>>j&1)?1:-1));
  const disp=(sw,p)=>sw.reduce((q,s)=>arc(q,s,Math.PI/4),p),sum=a=>a.reduce((x,y)=>x+y,0),cands=[];
- for(const A of sq)for(const B of sq){if((((m+45*(sum(A)+sum(B)))%360)+360)%360)continue;
-  const dA=disp(A,{x:0,y:0,h:P1.h,z:0}),dB=disp(B,{x:0,y:0,h:dA.h,z:0}),Vx=-(P1.x+dA.x+dB.x),Vy=-(P1.y+dA.y+dB.y),ux=Math.cos(P1.h),uy=Math.sin(P1.h),ax=Math.cos(dA.h),ay=Math.sin(dA.h),det=ux*ay-uy*ax;let s1,s2;
+ for(const A of sq)for(const B of sq){if((((m+45*(sum(A)+sum(B))-mt)%360)+360)%360)continue;
+  const dA=disp(A,{x:0,y:0,h:P1.h,z:0}),dB=disp(B,{x:0,y:0,h:dA.h,z:0}),Vx=T2.x-(P1.x+dA.x+dB.x),Vy=T2.y-(P1.y+dA.y+dB.y),ux=Math.cos(P1.h),uy=Math.sin(P1.h),ax=Math.cos(dA.h),ay=Math.sin(dA.h),det=ux*ay-uy*ax;let s1,s2;
   if(Math.abs(det)>1e-6){s1=(Vx*ay-Vy*ax)/det;s2=(ux*Vy-uy*Vx)/det}else{const d=Vx*ux+Vy*uy;if(Math.abs(Vx*uy-Vy*ux)>.5)continue;if(ax*ux+ay*uy>0){if(d<0)continue;s1=d;s2=0}else if(d>=0){s1=d;s2=0}else{s1=0;s2=-d}}
   if(s1<-.5||s2<-.5)continue;s1=s1<.5?0:Math.round(s1*10)/10;s2=s2<.5?0:Math.round(s2*10)/10;if((s1&&s1<30)||(s2&&s2<30))continue;
   const n1=s1?Math.ceil(s1/216):0,n2=s2?Math.ceil(s2/216):0,l1=n1?s1/n1:0,l2=n2?s2/n2:0;let ramp=0;
-  if(z>.5){if(l1>=need&&(l1>=l2||l2<need))ramp=1;else if(l2>=need)ramp=2;else continue}
-  cands.push({A,B,s1,s2,n1,n2,ramp,cost:((pre?1:0)+n1+n2+A.length+B.length)*1000+s1+s2})}
- if(!cands.length)return'I couldn\u2019t find a way back with these pieces. The end may be too high to ramp down, or too far from the start.';
+  if(adz>.5){if(l1>=need&&(l1>=l2||l2<need))ramp=1;else if(l2>=need)ramp=2;else continue}
+  cands.push({A,B,s1,s2,n1,n2,ramp,cost:((pre?1:0)+(post?1:0)+n1+n2+A.length+B.length)*1000+s1+s2})}
  cands.sort((a,b)=>a.cost-b.cost);
  const mk=c=>{const out=[];if(pre)out.push({T:'C',R,D:Math.sign(r),L:R*Math.abs(r)*D});
-  const stp=(s,n,rp)=>{for(let i=0;i<n;i++){const L=Math.round(s/n*10)/10,p={T:'S',L};if(rp&&i===0){p.H=-z;p.F=Math.min(30,L/3);p.E=st.E;p.S=st.S}out.push(p)}};
-  stp(c.s1,c.n1,c.ramp===1);c.A.forEach(s=>out.push({T:'C',R,D:s,L:R*Math.PI/4}));stp(c.s2,c.n2,c.ramp===2);c.B.forEach(s=>out.push({T:'C',R,D:s,L:R*Math.PI/4}));out.forEach(p=>{p.ea=st.A;p.eb=st.B});return out};
+  const stp=(s,n,rp)=>{for(let i=0;i<n;i++){const L=Math.round(s/n*10)/10,p={T:'S',L};if(rp&&i===0){p.H=dz;p.F=Math.min(30,L/3);p.E=st.E;p.S=st.S}out.push(p)}};
+  stp(c.s1,c.n1,c.ramp===1);c.A.forEach(s=>out.push({T:'C',R,D:s,L:R*Math.PI/4}));stp(c.s2,c.n2,c.ramp===2);c.B.forEach(s=>out.push({T:'C',R,D:s,L:R*Math.PI/4}));if(post)out.push({T:'C',R,D:Math.sign(rt),L:R*Math.abs(rt)*D});
+  out.forEach(p=>{p.ea=st.A;p.eb=st.B});return out};
+ return{cands,mk}}
+const cmpEnd=t=>t==='M'?'F':t==='F'?'M':'X';
+// Two open ends (the branches of a Y): join them with a second, reversed Y, then run its single end back to the start.
+function mergeFinish(){const L=st.LY,n=L.length,A=st.SEL,PS=layoutPoses(L),Ae=PS[A.i].e[A.ex],O={x:0,y:0,h:0,z:0},th=Math.min(90,st.ang),S=st.YS,
+ others=freeExits().filter(q=>!q.closed&&!(q.i===A.i&&q.ex===A.ex)).sort((a,b)=>Math.hypot(a.e.x-Ae.x,a.e.y-Ae.y)-Math.hypot(b.e.x-Ae.x,b.e.y-Ae.y)).slice(0,3);
+ if(!others.length)return null;
+ const t0=performance.now();
+ for(const B of others){const Be=PS[B.i].e[B.ex];
+  for(const D of[1,-1])for(let s1=0;s1<=540;s1+=18){if(performance.now()-t0>5000)return{msg:'Gave up looking for a way to join the open ends. Try moving them closer together.'};
+   const yp={T:'Y',S,T2:st.YT,R:st.R,D,th,cont:st.CONT,L:S+(st.CONT?st.R*th*Math.PI/180:st.YT)},
+    Ae2=s1?{x:Ae.x+s1*Math.cos(Ae.h),y:Ae.y+s1*Math.sin(Ae.h),h:Ae.h,z:Ae.z}:Ae,
+    e0=fAt(yp,1),Fh=Ae2.h+Math.PI-e0.h,v=W({x:0,y:0,h:Fh},e0.x,e0.y),F={x:Ae2.x-v[0],y:Ae2.y-v[1],h:Fh,z:Ae2.z},b=yBr(yp,1),bw=W(F,b.x,b.y),
+    stem={x:F.x,y:F.y,h:Fh+Math.PI,z:F.z},tb={x:bw[0],y:bw[1],h:Fh+b.h+Math.PI,z:F.z};
+   const cb=connect(Be,tb);let okB=0;
+   for(const c of cb.cands.slice(0,40)){if(okB>=5)break;const pb=cb.mk(c);
+    const build=(ps)=>{const nw=[];const push=(p,pa,ex)=>{nw.push({...p,pa,ex});return n+nw.length-1};let pa=A.i,ex=A.ex;
+     if(s1){pa=push({T:'S',L:s1,ea:st.A,eb:st.B},pa,ex);ex=0}
+     let pb2=B.i,xb=B.ex;pb.forEach(p=>{pb2=push(p,pb2,xb);xb=0});
+     const aT=s1?st.B:endType(L[A.i],A.ex),bT=pb.length?st.B:endType(L[B.i],B.ex);
+     const yi=push({...yp,rv:1,jn:{i:pb2,ex:xb},ea:cmpEnd(st.A),eb:cmpEnd(aT),ec:cmpEnd(bT),ey:1},pa,ex);let q=yi,qx=0;ps.forEach(p=>{q=push(p,q,qx);qx=0});return nw};
+    if(hitFrom(L.concat(build([])),n))continue;okB++;
+    const cs=connect(stem,O);
+    for(const c2 of cs.cands.slice(0,15)){const nw=build(cs.mk(c2));if(!hitFrom(L.concat(nw),n))return{nw}}}}}
+ return{msg:'I couldn’t find a way to join the open ends without crossing existing track.'}}
+function finishTrack(){if(!st.LY.length)return'Add at least one piece first.';fixSel();
+ {const P0=layoutPoses(st.LY),K0=kids(st.LY),at0=e=>{const h=((e.h*180/Math.PI)%360+360)%360;return Math.hypot(e.x,e.y)<1.5&&(h<.5||h>359.5)&&Math.abs(e.z)<1};
+ if(st.LY.some((p,i)=>[0,1].some(ex=>(ex===0||p.T==='Y')&&K0[i][ex]<0&&P0[i].e[ex]&&at0(P0[i].e[ex])&&!(st.SEL.i===i&&st.SEL.ex===ex))))return'The start of the track is already connected to another end, so there is nothing to close. Finish track only loops the selected end back to the start.'}
+ const po=layoutPose(),O={x:0,y:0,h:0,z:0},hd=((po.h*180/Math.PI)%360+360)%360;let dh=hd>180?hd-360:hd;if(Math.hypot(po.x,po.y)<1.5&&Math.abs(dh)<.5&&Math.abs(po.z)<1)return'The track is already closed.';
+ let note='';
+ const mg=mergeFinish();
+ if(mg&&mg.nw){st.LY.push(...mg.nw);finN=mg.nw.length;st.SEL=null;return'Joined the two open ends with a second Y switch and closed the loop with '+mg.nw.length+' piece'+(mg.nw.length>1?'s':'')+'. Undo removes them all.'}
+ if(mg)note=' '+mg.msg+' I closed the selected end only, so the other end is still open.';
+ const{cands,mk}=connect(po,O);
+ if(!cands.length)return'I couldn’t find a way back with these pieces. The end may be too high to ramp down, or too far from the start.'+note;
  let best=null;for(let i=0;i<Math.min(cands.length,600);i++){const pcs=mk(cands[i]);if(!layoutHit(pcs)){best=pcs;break}}
- if(!best){deny();return'I couldn\u2019t close the loop without crossing existing track, so I added nothing.'}
- st.LY.push(...best);finN=best.length;
- return'Added '+best.length+' piece'+(best.length>1?'s':'')+' to close the loop. Undo removes them all.'}
+ if(!best){deny();return'I couldn’t close the loop without crossing existing track, so I added nothing.'+note}
+ st.LY.push(...attach(best));finN=best.length;st.SEL=null;
+ return'Added '+best.length+' piece'+(best.length>1?'s':'')+' to close the loop. Undo removes them all.'+note}
 let _ac=null,_dn=-1e9;
 function ensureAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!_ac)_ac=new A();if(_ac&&_ac.state==='suspended')_ac.resume()}catch(_){}}
 function ding(){try{ensureAudio();if(!_ac)return;const t=_ac.currentTime;[[880,.22],[1760,.08]].forEach(([f,v])=>{const o=_ac.createOscillator(),g=_ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(_ac.destination);o.start(t);o.stop(t+.5)})}catch(_){}}
 function deny(){const n=performance.now();if(n-_dn<450)return;_dn=n;ding();(st.LM?[gmat]:[mat]).forEach(m=>m.color.set(0xe5483a));setTimeout(()=>{theme();gmat.color.set(st.hit?0xe5483a:0x2bb3a3)},380)}
 const RMIN=110;
-function layoutEndZ(){let z=0;st.LY.forEach(p=>z+=fAt(p,1).z||0);return z}
-function pSamp(p,q0,s0){const n=Math.max(2,Math.ceil(p.L/8)),out=[];for(let i=0;i<=n;i++){const e=fAt(p,i/n),q=W(q0,e.x,e.y);out.push({x:q[0],y:q[1],z:q0.z+(e.z||0),s:s0+p.L*i/n})}
- if(p.T==='Y'){const S=p.S;if(p.cont){for(let x=S;x<=S+p.T2+.01;x+=8){const q=W(q0,x,0);out.push({x:q[0],y:q[1],z:q0.z,s:s0+x})}}else{const m=Math.max(2,Math.ceil(p.R*p.th*Math.PI/180/8));for(let i=0;i<=m;i++){const h=p.D*i/m*p.th*Math.PI/180,q=W(q0,S+p.D*p.R*Math.sin(h),p.D*p.R*(1-Math.cos(h)));out.push({x:q[0],y:q[1],z:q0.z,s:s0+S+p.R*Math.abs(h)})}}}
+function layoutEndZ(){return selPose().z}
+function zOK(L){return layoutPoses(L).every(q=>q.e.every(e=>!e||e.z>=-.01))}
+function pSamp(p,q0){const n=Math.max(2,Math.ceil(p.L/8)),out=[];for(let i=0;i<=n;i++){const e=fAt(p,i/n),q=W(q0,e.x,e.y);out.push({x:q[0],y:q[1],z:q0.z+(e.z||0)})}
+ if(p.T==='Y'){const S=p.S;if(p.cont){for(let x=S;x<=S+p.T2+.01;x+=8){const q=W(q0,x,0);out.push({x:q[0],y:q[1],z:q0.z})}}else{const m=Math.max(2,Math.ceil(p.R*p.th*Math.PI/180/8));for(let i=0;i<=m;i++){const h=p.D*i/m*p.th*Math.PI/180,q=W(q0,S+p.D*p.R*Math.sin(h),p.D*p.R*(1-Math.cos(h)));out.push({x:q[0],y:q[1],z:q0.z})}}}
  return out}
-function chainSamples(pcs,q0,s0){const sets=[];let q=q0,s=s0||0;pcs.forEach(p=>{sets.push(pSamp(p,q,s));s+=p.L;const e=fAt(p,1),w=W(q,e.x,e.y);q={x:w[0],y:w[1],h:q.h+e.h,z:q.z+(e.z||0)}});return{sets,end:q,len:s}}
-// true if any piece in pcs touches other track (base = pieces laid before pcs). Points less than 90 mm apart along the track are neighbours and never count.
-function layoutHit(pcs,base){const A=chainSamples(base||st.LY,{x:0,y:0,h:0,z:0},0),B=chainSamples(pcs,A.end,A.len),E=pcs.length?B.end:A.end,tot=pcs.length?B.len:A.len,
- bb=s=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;s.forEach(p=>{a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y)});return{s,a:a-34,b:b-34,c:c+34,d:d+34}},
- all=A.sets.concat(B.sets).map(bb),n=A.sets.length,N=all.length,closed=N>1&&Math.hypot(E.x,E.y)<1.5;
- for(let j=n;j<N;j++)for(let k=0;k<j;k++){const a=all[j],b=all[k];if(a.c<b.a||b.c<a.a||a.d<b.b||b.d<a.b)continue;
-  for(const p of a.s)for(const q of b.s){let ds=Math.abs(p.s-q.s);if(closed)ds=Math.min(ds,tot-ds);if(ds<90||Math.abs(p.z-q.z)>=25)continue;if(Math.hypot(p.x-q.x,p.y-q.y)<34)return true}}
+// true if any piece with index >= from touches another piece. Points within 60 mm of a shared joint are neighbours and never count.
+function hitFrom(L,from){const PS=layoutPoses(L),J=[];
+ const bb=s=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;s.forEach(p=>{a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y)});return{s,a:a-34,b:b-34,c:c+34,d:d+34}};
+ L.forEach((p,i)=>{J.push(PS[i].s);if(p.rv){J.push(PS[i].pe);J.push(PS[i].bx)}if(p.T==='Y'){const q=W(PS[i].s,p.S,0);J.push({x:q[0],y:q[1]})}});
+ const all=L.map((p,i)=>bb(pSamp(p,PS[i].s))),N=all.length;
+ for(let j=from;j<N;j++)for(let k=0;k<j;k++){const a=all[j],b=all[k];if(a.c<b.a||b.c<a.a||a.d<b.b||b.d<a.b)continue;
+  for(const p of a.s)for(const q of b.s){if(Math.abs(p.z-q.z)>=25||Math.hypot(p.x-q.x,p.y-q.y)>=34)continue;if(J.some(o=>Math.hypot(p.x-o.x,p.y-o.y)<60&&Math.hypot(q.x-o.x,q.y-o.y)<60))continue;return true}}
  return false}
-function chainOK(L){let z=0;return L.every(p=>(z+=fAt(p,1).z||0)>=-.01)}
+function layoutHit(pcs){return hitFrom(st.LY.concat(attach(pcs)),st.LY.length)}
+function removeOne(i){const L=st.LY,K=kids(L,true),ch=K[i].filter(c=>c>=0),del=new Set([i]),multi=ch.length>1||ch.some(c=>L[c].rv);
+ for(let g=true;g;){g=false;L.forEach((p,k)=>{if(del.has(k))return;if((p.rv&&(del.has(p.pa)||(p.jn&&del.has(p.jn.i))))||(del.has(p.pa)&&(multi||p.pa!==i))){del.add(k);g=true}})}
+ const map=[];let n=0;L.forEach((_,k)=>map[k]=del.has(k)?-1:n++);const out=[];
+ L.forEach((p,k)=>{if(del.has(k))return;const q={...p};if(q.pa>=0){if(del.has(q.pa)){const P=L[q.pa];q.pa=P.pa>=0?map[P.pa]:-1;q.ex=P.ex||0}else q.pa=map[q.pa]}if(q.jn)q.jn={i:map[q.jn.i],ex:q.jn.ex};out.push(q)});return{out,gone:del.size}}
 function minRad(p){const f=frames(p,64);let m=1e9;for(let i=1;i<f.length;i++){const dh=Math.abs(f[i].h-f[i-1].h),ds=Math.hypot(f[i].x-f[i-1].x,f[i].y-f[i-1].y);if(dh>1e-6)m=Math.min(m,ds/dh)}return m}
 function maxRise(){const p=pc0(),F=Math.min(30,p.L/3);return Math.max(0,Math.floor((p.L-2*F)/(st.E?1.5:1)))}
-function pierPlan(){const out=[];if(!st.LP||!st.LY.length)return out;let po={x:0,y:0,h:0,z:0};const L=st.LY;
- L.forEach((p,i)=>{const s=po,e=fAt(p,1);
-  if(s.z>=10&&!(i>0&&L[i-1].H&&L[i-1].S))out.push({...s});
+function pierPlan(){const out=[];if(!st.LP||!st.LY.length)return out;const L=st.LY,PS=layoutPoses(L),K=kids(L);
+ L.forEach((p,i)=>{const s=PS[i].s,par=p.pa>=0?L[p.pa]:null;
+  if(s.z>=10&&!(par&&par.H&&par.S))out.push({...s});
   if(s.z>=10&&!p.H&&p.L>160){const m=fAt(p,.5),q=W(s,m.x,m.y);out.push({x:q[0],y:q[1],h:s.h+m.h,z:s.z})}
-  const q=W(s,e.x,e.y);po={x:q[0],y:q[1],h:s.h+e.h,z:s.z+(e.z||0)}});
- const l=L[L.length-1];if(po.z>=10&&!(l.H&&l.S)){const d=st.PL/2+2;out.push({x:po.x-Math.cos(po.h)*d,y:po.y-Math.sin(po.h)*d,h:po.h,z:po.z})}
+  [0,1].forEach(ex=>{if(ex&&p.T!=='Y')return;if(K[i][ex]>=0)return;const po=PS[i].e[ex];if(po.z>=10&&!(ex===0&&p.H&&p.S)){const d=st.PL/2+2;out.push({x:po.x-Math.cos(po.h)*d,y:po.y-Math.sin(po.h)*d,h:po.h,z:po.z})}})});
  return out}
 function archHoles(Hh,Wp){const ri=Wp/2-10,th=42*Math.PI/180,web=8,k=1/Math.sin(th),tot=Hh-8;if(ri<8||tot<k*8)return[];
  let n=Math.max(1,Math.round((tot+web)/(web+2.7*ri))),ho=(tot-(n-1)*web)/n,r=Math.min(ri,ho/k);
@@ -401,7 +521,7 @@ function zipOld(name,d){const nm=new TextEncoder().encode(name),crc=crc32(d),n=d
  return new Blob([lh,nm,d,ch,nm,ee])}
 const pad2=n=>String(n).padStart(2,'0');
 function pname(p,tun){const r=Math.round,e=(p.ea||st.A)+(p.eb||st.B),rs=p.H?(p.H>0?'-up':'-down')+Math.abs(p.H)+'mm':'';
- const b=p.T==='C'?'curve-'+(p.D>0?'left':'right')+'-'+r(p.L/p.R*180/Math.PI)+'deg':p.T==='Y'?'y-switch':p.T==='F'?'free-curve':(p.U||tun?'tunnel-':'straight-')+r(p.L)+'mm';
+ const b=p.T==='C'?'curve-'+(p.D>0?'left':'right')+'-'+r(p.L/p.R*180/Math.PI)+'deg':p.T==='Y'?(p.rv?'y-merge':'y-switch'):p.T==='F'?'free-curve':(p.U||tun?'tunnel-':'straight-')+r(p.L)+'mm';
  return b+rs+'-'+e}
 async function save(gs,base,names){const msg=$('msg');
  try{let dl=null;try{if(window.claude&&typeof window.claude.use==='function')dl=await window.claude.use('downloads')}catch(_){}
@@ -427,19 +547,19 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000),new THREE.MeshBa
 const mat=new THREE.MeshStandardMaterial({roughness:.7}),grp=new THREE.Group();scene.add(grp);
 const pmat=new THREE.MeshStandardMaterial({color:0x8d99a6,roughness:.8}),mat2=mat.clone(),gmat=new THREE.MeshStandardMaterial({color:0x2bb3a3,transparent:true,opacity:.45,roughness:.7});
 const handle=new THREE.Mesh(new THREE.SphereGeometry(6,24,16),new THREE.MeshBasicMaterial({color:0xe0a100,depthTest:false}));handle.renderOrder=2;scene.add(handle);
-const mk=()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(4.5,20,12),new THREE.MeshBasicMaterial({color:0x2bb3a3,depthTest:false}));m.renderOrder=2;scene.add(m);return m},h1=mk(),h2=mk(),hv=mk();hv.material.color.set(0xe5622e);let drag=false;
+const mk=()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(4.5,20,12),new THREE.MeshBasicMaterial({color:0x2bb3a3,depthTest:false}));m.renderOrder=2;scene.add(m);return m},h1=mk(),h2=mk(),hv=mk();hv.material.color.set(0xe5622e);let drag=false,xm=[];
 function theme(){const s=getComputedStyle(document.documentElement);ren.setClearColor(s.getPropertyValue('--vp').trim());scene.fog=new THREE.Fog(s.getPropertyValue('--vp').trim(),500,1400);floor.material.color.set(s.getPropertyValue('--floor').trim());mat.color.set(s.getPropertyValue('--mesh').trim());mat2.color.copy(mat.color).offsetHSL(0,0,.09);
  const gc=new THREE.Color(s.getPropertyValue('--grid').trim());gcol.copy(gc);grid.material.color.copy(gc)}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
-function fit(){const w=vp.clientWidth,h=vp.clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function fit(){const w=vp.clientWidth,h=vp.clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?Math.min(62,2*Math.atan(Math.tan(20*Math.PI/180)/(w/h))*180/Math.PI):40;cam.updateProjectionMatrix()}
 new ResizeObserver(fit).observe(vp);
-function upd(){P.HEAD=+$('hd').value;P.THROAT=+$('thr').value;P.NECK=+$('nk').value;P.NL=+$('nl').value;P.TLEN=+$('tl').value;P.CAV=Math.max(+$('cav').value,P.THROAT+.5);st.L=+$('len').value;st.A=$('ea').value;st.B=$('eb').value;st.c=+$('clr').value;st.G=$('grv').value;st.T=$('shp').value;st.R=+$('rad').value;st.ang=+$('ang').value;st.D=+$('dir').value;st.H=+$('rise').value;st.E=+$('eas').value;st.S=+$('sup').value;st.PH=+$('pierh').value;st.PD=+$('pierd').value;st.PL=+$('pierl').value;st.PW=+$('pierw').value;st.PF=+$('pierf').value;st.PB=+$('pierb').value;st.PC=+$('pierc').value;st.YS=+$('ys').value;const ymin=Math.max(30,Math.ceil(st.R*Math.sin(Math.min(90,st.ang)*Math.PI/180)));$('yt').min=ymin;st.YT=Math.max(ymin,+$('yt').value);$('yt').value=st.YT;st.EC=$('ec').value;st.CONT=+$('ycn').value;$('ycc').style.display=st.T==='Y'?'':'none';$('ysv').textContent=st.YS+' mm';$('ytv').textContent=st.YT+' mm';st.TS=+$('tns').value;st.TH=+$('tnh').value;st.TW=+$('tnw').value;$('tcc').style.display=st.T==='U'?'':'none';$('tnhv').textContent=st.TH+' mm';$('tnwv').textContent=st.TW+' mm';st.LM=$('lym').checked;$('mdS').classList.toggle('on',!st.LM);$('mdT').classList.toggle('on',st.LM);$('mdS').setAttribute('aria-pressed',!st.LM);$('mdT').setAttribute('aria-pressed',st.LM);{const sg=JSON.stringify(st.LY);if(sg!==TR.sig){TR.sig=sg;TR.dirty=true;if(!TR.on)clearTrain()}if(!st.LY.length&&(TR.on||TR.units.length))clearTrain()}TR.dirty=true;TR.g.visible=st.LM;if(!st.LM&&TR.on){TR.on=false;$('lyt').textContent='Run train'}st.LP=$('lyp').checked;$('lyc').style.display=st.LM?'':'none';$('exp').textContent=st.LM&&st.LY.length?'Export '+(st.LY.length+pierPlan().length)+' files (zip)':'Export STL';const mr=maxRise(),lo=st.LM?Math.min(mr,Math.floor(layoutEndZ())):mr;$('rise').max=mr;$('rise').min=-lo;st.H=Math.max(-lo,Math.min(mr,st.H));$('rise').value=st.H;
+function upd(){P.HEAD=+$('hd').value;P.THROAT=+$('thr').value;P.NECK=+$('nk').value;P.NL=+$('nl').value;P.TLEN=+$('tl').value;P.CAV=Math.max(+$('cav').value,P.THROAT+.5);st.L=+$('len').value;st.A=$('ea').value;st.B=$('eb').value;st.c=+$('clr').value;st.G=$('grv').value;st.T=$('shp').value;st.R=+$('rad').value;st.ang=+$('ang').value;st.D=+$('dir').value;st.H=+$('rise').value;st.E=+$('eas').value;st.S=+$('sup').value;st.PH=+$('pierh').value;st.PD=+$('pierd').value;st.PL=+$('pierl').value;st.PW=+$('pierw').value;st.PF=+$('pierf').value;st.PB=+$('pierb').value;st.PC=+$('pierc').value;st.YS=+$('ys').value;const ymin=Math.max(30,Math.ceil(st.R*Math.sin(Math.min(90,st.ang)*Math.PI/180)));$('yt').min=ymin;st.YT=Math.max(ymin,+$('yt').value);$('yt').value=st.YT;st.EC=$('ec').value;st.CONT=+$('ycn').value;$('ycc').style.display=st.T==='Y'?'':'none';$('ysv').textContent=st.YS+' mm';$('ytv').textContent=st.YT+' mm';st.TS=+$('tns').value;st.TH=+$('tnh').value;st.TW=+$('tnw').value;$('tcc').style.display=st.T==='U'?'':'none';$('tnhv').textContent=st.TH+' mm';$('tnwv').textContent=st.TW+' mm';st.LM=$('lym').checked;document.body.classList.toggle('lm',st.LM);$('mdS').classList.toggle('on',!st.LM);$('mdT').classList.toggle('on',st.LM);$('mdS').setAttribute('aria-pressed',!st.LM);$('mdT').setAttribute('aria-pressed',st.LM);{const sg=JSON.stringify(st.LY);if(sg!==TR.sig){TR.sig=sg;TR.dirty=true;if(!TR.on)clearTrain()}if(!st.LY.length&&(TR.on||TR.units.length))clearTrain()}TR.dirty=true;TR.g.visible=st.LM;if(!st.LM&&TR.on){TR.on=false;$('lyt').textContent='Run train'}st.LP=$('lyp').checked;$('lyc').style.display=st.LM?'':'none';$('lyp').closest('label').style.display=st.LM?'':'none';$('exp').textContent=st.LM&&st.LY.length?'Export '+(st.LY.length+pierPlan().length)+' files (zip)':'Export STL';const mr=maxRise(),lo=st.LM?Math.min(mr,Math.floor(layoutEndZ())):mr;$('rise').max=mr;$('rise').min=-lo;st.H=Math.max(-lo,Math.min(mr,st.H));$('rise').value=st.H;
  $('lv').textContent=st.L+' mm';$('hdv').textContent=P.HEAD.toFixed(1)+' mm';$('cavv').textContent=P.CAV.toFixed(1)+' mm';$('thrv').textContent=P.THROAT.toFixed(1)+' mm';$('nkv').textContent=P.NECK.toFixed(1)+' mm';$('nlv').textContent=P.NL.toFixed(2)+' mm';$('tlv').textContent=P.TLEN.toFixed(2)+' mm';$('cv').textContent=st.c.toFixed(2)+' mm';
  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.textContent.endsWith(' '+st.L)));
  const cv=st.T==='C',fr=st.T==='F',pcs=pc();$('cvc').style.display=(cv||st.T==='Y')?'':'none';$('lenrow').style.display=$('chips').style.display=(st.T==='S'||st.T==='U')?'':'none';const pr=st.T==='P';['grv','ea','eb','rise','eas','sup','snp','hd','cav','thr','nk','nl','tl'].forEach(id=>$(id).closest('label').style.display=(pr||(st.T==='Y'&&['rise','eas','sup'].includes(id)))?'none':'');$('pcc').style.display=pr?'':'none';['pierh','pierd','pierl','pierw','pierf','pierb'].forEach(k=>$(k+'v').textContent=$(k).value+' mm');handle.visible=hv.visible=!pr&&st.T!=='Y';hv.visible=hv.visible&&st.T!=='U'&&st.H>=0;h1.visible=h2.visible=fr;$('hv').textContent=st.H+' mm';h1.position.set(st.F.k1,0,6);h2.position.set(st.F.qx,st.F.qy,6);$('av').textContent=st.ang+'°';const pg=P.NL+P.HEAD-st.c,tot=pcs.L+(st.A==='M'?pg:0)+(st.B==='M'?pg:0);
  $('info').textContent='Overall with pegs: '+tot.toFixed(1)+' mm. Body length excludes the pegs (assumed, check against a real A track).'+(fr?' Drag yellow to move the end, teal to shape the curve. '+radiusNote(pcs):'')+(st.H?' '+gradeNote(pcs):'');if(pr)$('info').textContent='Pier: the track rests '+st.PH+' mm up and sits '+st.PD+' mm deep in a '+(40+2*Math.max(st.c,.1)).toFixed(2)+' mm slot. Lay the track in from above, at a joint or mid-piece.';if(st.T==='Y')$('info').textContent='Y switch: the left end is the stem, the right end is the straight branch, and the curved branch is the third end. The radius, sweep and turn controls shape the curved branch. Grooves merge into one track at the junction.';
  {const was=st.hit;st.hit=!!(st.LM&&!pr&&st.LY.length&&layoutHit([pcs]));gmat.color.set(st.hit?0xe5483a:0x2bb3a3);if(st.hit&&!was&&!drag)deny()}
- while(grp.children.length){const c0=grp.children[0];c0.traverse(o=>o.geometry&&o.geometry.dispose());grp.remove(c0)}
+ xm=[];while(grp.children.length){const c0=grp.children[0];c0.traverse(o=>o.geometry&&o.geometry.dispose());grp.remove(c0)}
  if(st.LM&&!pr)buildLayout(pcs);else(pr?pierGeos():st.T==='U'?pieceGeos(pcs,st.A,st.B,st.c).concat(tunnelGeos()):pieceGeos(pcs,st.A,st.B,st.c)).forEach(g=>grp.add(new THREE.Mesh(g,mat)));const fe=endF(pcs);gp=st.LM&&!pr?layoutPose():{x:0,y:0,h:0,z:0};pl.constant=-gp.z;const wp=(x,y,z)=>{const q=W(gp,x,y);return[q[0],q[1],z+gp.z]},sh=(st.H<0&&!st.LM)?-st.H:0;handle.position.set(...wp(fe.x,fe.y,6+fe.z+sh));hv.position.set(...wp(fe.x,fe.y,fe.z+34+sh));h1.position.set(...wp(st.F.k1,0,6));h2.position.set(...wp(st.F.qx,st.F.qy,6));if(!drag&&!st.LM){const md=pr?{x:st.PL/2,y:0,z:st.PH/2-6}:endF(pcs,.5);ctl.target.set(md.x,md.y,6+md.z+(st.H<0?-st.H:0))}}
 ['len','ea','eb','clr','grv','shp','rad','ang','dir','rise','eas','sup','pierh','pierd','pierl','pierw','pierf','pierb','pierc','hd','cav','thr','nk','nl','tl','tns','tnh','tnw','ys','yt','ec','ycn','lym','lyp'].forEach(id=>$(id).addEventListener('input',upd));
 $('exp').onclick=()=>{const lay=st.LM&&st.LY.length,pp=lay?pierPlan():[];
@@ -449,7 +569,7 @@ $('exp').onclick=()=>{const lay=st.LM&&st.LY.length,pp=lay?pierPlan():[];
  save(gs,'tracks-a-million-'+(st.T==='P'?'pier-'+st.PH+'mm':pname(pc(),st.T==='U')))};
 const ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),pt=new THREE.Vector3();
 function ndc(e){const r=ren.domElement.getBoundingClientRect();return new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)}
-ren.domElement.addEventListener('pointerdown',e=>{ensureAudio();const r=ren.domElement.getBoundingClientRect();let best=null,bd=e.pointerType==='touch'?40:18;[handle,h1,h2,hv].forEach(h=>{if(!h.visible)return;const v=h.position.clone().project(cam),d=Math.hypot((v.x+1)/2*r.width+r.left-e.clientX,(1-v.y)/2*r.height+r.top-e.clientY);if(d<bd){bd=d;best=h}});if(best){drag=best;ctl.enabled=false;ren.domElement.setPointerCapture(e.pointerId)}});
+ren.domElement.addEventListener('pointerdown',e=>{ensureAudio();const r=ren.domElement.getBoundingClientRect();let best=null,bd=e.pointerType==='touch'?40:18;[handle,h1,h2,hv].forEach(h=>{if(!h.visible)return;const v=h.position.clone().project(cam),d=Math.hypot((v.x+1)/2*r.width+r.left-e.clientX,(1-v.y)/2*r.height+r.top-e.clientY);if(d<bd){bd=d;best=h}});if(!best&&st.LM){let bm=null,bd2=e.pointerType==='touch'?40:18;xm.forEach(x=>{const v=x.m.position.clone().project(cam),d=Math.hypot((v.x+1)/2*r.width+r.left-e.clientX,(1-v.y)/2*r.height+r.top-e.clientY);if(d<bd2){bd2=d;bm=x}});if(bm){st.SEL={i:bm.i,ex:bm.ex};upd();return}}if(best){drag=best;ctl.enabled=false;ren.domElement.setPointerCapture(e.pointerId)}});
 ren.domElement.addEventListener('pointermove',e=>{if(!drag)return;const was0=st.hit,sn0={len:$('len').value,ang:$('ang').value,rise:$('rise').value,F:{...st.F}},gd=()=>{if(st.LM&&st.hit&&!was0){$('len').value=sn0.len;$('ang').value=sn0.ang;$('rise').value=sn0.rise;st.F=sn0.F;upd();deny();$('msg').textContent='That would run into existing track.'}};ray.setFromCamera(ndc(e),cam);if(drag===hv){const d=new THREE.Vector3(cam.position.x-hv.position.x,cam.position.y-hv.position.y,0).normalize(),vq=new THREE.Plane().setFromNormalAndCoplanarPoint(d,hv.position);if(ray.ray.intersectPlane(vq,pt)){let h=Math.max(0,Math.min(200,pt.z-34-gp.z));if($('snp').checked)h=Math.round(h/16)*16;const rq=Math.round(h);$('rise').value=rq;upd();if(st.H<rq)deny();gd()}return}if(!ray.ray.intersectPlane(pl,pt))return;{const dx=pt.x-gp.x,dy=pt.y-gp.y,c=Math.cos(gp.h),s=Math.sin(gp.h);pt.x=dx*c+dy*s;pt.y=-dx*s+dy*c}const sn=$('snp').checked;
  if(st.T==='F'){const bk={...st.F},q=Math.round;if(drag===handle){st.F.ex=q(pt.x);st.F.ey=q(pt.y)}else if(drag===h1){if(q(pt.x)<10||q(pt.x)>250)deny();st.F.k1=Math.max(10,Math.min(250,q(pt.x)))}else{st.F.qx=q(pt.x);st.F.qy=q(pt.y)}const nr=minRad({T:'F',b:st.F}),or=minRad({T:'F',b:bk});if(nr<RMIN&&nr<or-.5){st.F=bk;deny();$('msg').textContent='Limit: curves can’t be tighter than '+RMIN+' mm radius.'}}
  else if(st.T==='S'||st.T==='U'){if(pt.x<30||pt.x>300)deny();let l=Math.max(30,Math.min(300,pt.x));if(sn)l=Math.max(36,Math.round(l/18)*18);$('len').value=Math.round(l)}
@@ -457,7 +577,8 @@ ren.domElement.addEventListener('pointermove',e=>{if(!drag)return;const was0=st.
  upd();gd()});
 ['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>{const was=drag;drag=false;ctl.enabled=true;if(was)upd()}));
 $('mat').onclick=()=>{if(st.H){$('pierh').value=Math.max(10,st.H);upd()}else $('msg').textContent='Set a rise on a straight, curve or free piece first, then come back.'};
-$('lya').onclick=()=>{finN=0;if(st.T!=='P'){const np=pc();if(st.T==='F'&&minRad(np)<RMIN)$('msg').textContent='That free curve is tighter than '+RMIN+' mm radius. Open it up first.';else if(layoutHit([np])){deny();$('msg').textContent='That piece would run into existing track.'}else{const q=JSON.parse(JSON.stringify(np));q.ea=st.A;q.eb=st.B;st.LY.push(q);upd()}}};$('lyu').onclick=()=>{if(finN>0){st.LY.splice(-finN);finN=0}else st.LY.pop();upd()};$('lyx').onclick=()=>{finN=0;st.LY=[];upd()};$('lyl').onclick=e=>{const i=e.target.dataset.i;if(i!=null){finN=0;const n=st.LY.filter((_,k)=>k!==+i);if(chainOK(n)&&!layoutHit(n,[])){st.LY=n;upd()}else if(chainOK(n)){deny();$('msg').textContent='Can’t remove that piece, because the track after it would run into itself.'}else $('msg').textContent='Can’t remove that piece, because later pieces would end up below the ground. Remove from the end first.'}};
+$('lya').onclick=()=>{finN=0;if(st.T!=='P'){const np=pc();if(st.T==='F'&&minRad(np)<RMIN)$('msg').textContent='That free curve is tighter than '+RMIN+' mm radius. Open it up first.';else if(layoutHit([np])){deny();$('msg').textContent='That piece would run into existing track.'}else{const q=JSON.parse(JSON.stringify(np));q.ea=st.A;q.eb=st.B;st.LY.push(attach([q])[0]);st.SEL={i:st.LY.length-1,ex:0};upd()}}};$('lyu').onclick=()=>{let q;if(finN>0){q=st.LY[st.LY.length-finN];st.LY.splice(-finN);finN=0}else q=st.LY.pop();st.SEL=q&&q.pa>=0?{i:q.pa,ex:q.ex||0}:null;upd()};$('lyx').onclick=()=>{finN=0;st.LY=[];st.SEL=null;upd()};
+$('lyl').onclick=e=>{const b=e.target.dataset.b;if(b!=null){const[i,ex]=b.split(',').map(Number);st.SEL={i,ex};upd();return}const i=e.target.dataset.i;if(i!=null){finN=0;const{out,gone}=removeOne(+i);if(!zOK(out))$('msg').textContent='Can’t remove that piece, because later pieces would end up below the ground. Remove from the end first.';else if(hitFrom(out,0)){deny();$('msg').textContent='Can’t remove that piece, because the track after it would run into itself.'}else{st.LY=out;st.SEL=null;upd();if(gone>1)$('msg').textContent='Removed that piece and the '+(gone-1)+' piece'+(gone>2?'s':'')+' built from it.'}}};
 function setMode(b){$('lym').checked=b;upd()}$('mdS').onclick=()=>setMode(false);$('mdT').onclick=()=>setMode(true);
 $('rst').onclick=()=>{[['clr',.15],['hd',11.5],['cav',13],['thr',6.5],['nk',5],['nl',6.25],['tl',6.1]].forEach(([k,v])=>$(k).value=v);upd()};
 $('pla').onclick=()=>{try{const q=Math.max(1,Math.min(99,+$('pq').value||1)),lay=st.LM&&st.LY.length;curSets().forEach((gs,i)=>{const g=gs.map(x=>x.attributes.position.array.slice());PL.push({n:lay?(i<st.LY.length?'Layout piece '+(i+1):'Pier'):curName(),q,g,b:bb(g)})});plRender();$('msg').textContent='Added to the print plate.'}catch(e){$('msg').textContent='Could not add: '+e.message}};
@@ -478,6 +599,7 @@ let tPrev=performance.now();(function loop(){requestAnimationFrame(loop);const t
 (function(){
 const STEPS=[
  {c:1,t:'Welcome to Tracks-A-Million!',x:'Design wooden toy train track and export it for 3D printing. This quick tour shows you around. Use the arrow keys or the buttons.'},
+ {s:'#ttop',t:'Two ways to work',x:'Single piece designs one part to print. Track Builder chains pieces into a whole layout. Switch here any time.',m:false},
  {s:'#modes',t:'Two ways to work',x:'Single piece designs one part to print. Track Builder chains pieces together into a whole layout.',m:false},
  {s:'#shp',t:'Pick a shape',x:'Straight, curve, free curve, pier, tunnel or a 3-way Y switch.'},
  {c:1,v:1,t:'Drag the yellow handle',x:'In the 3D view, drag the yellow ball at the end of the piece to change its length or bend. Drag empty space to look around, and scroll or pinch to zoom. If a drag isn’t allowed, the piece flashes red and dings.'},
@@ -485,20 +607,21 @@ const STEPS=[
  {s:'#grv',t:'Grooves',x:'Wheel grooves on the top only, or on the top and bottom.'},
  {s:'#rise',t:'Ramps',x:'Rise lifts the far end, and negative values lower it. You can also drag the orange handle up in the 3D view. Ramps can’t be steeper than 45° or go below the ground.'},
  {s:'#fit',t:'Connector fit',x:'Tune the peg and socket sizes to match your printer. The defaults are already set, and there’s a reset button inside.'},
- {s:'#lya',t:'Build a full track',x:'Set up a piece, then add it here. The teal ghost shows where the next piece will go. A red ghost means it would hit existing track, and it can’t be added.',m:true},
- {s:'#lyf',t:'Finish track',x:'Adds pieces to loop your track back to where it started, without crossing anything.',m:true},
+ {s:'#bAdd',t:'Add piece',x:'Tap Add piece to lay the piece you set up. Open Settings for lengths, ends, ramps and more, and tap a shape on the left to switch pieces. The buttons next to Add let you undo, finish the loop and run the train.',m:true},
+ {s:'#lya',t:'Build a full track',x:'Set up a piece, then add it here. The teal ghost shows where the next piece will go. A red ghost means it would hit existing track, and it can’t be added. Blue dots are open ends. Click one, or use a piece’s Build button, to build from that end. This is how you build off a Y switch’s other branch.',m:true},
+ {s:'#lyf',t:'Finish track',x:'Adds pieces to loop your track back to where it started, without crossing anything. If a Y switch leaves two open ends, it joins them with a second Y first.',m:true},
  {s:'#lyt',t:'Run the train',x:'Puts a train on your track and sends it around, with sounds and an optional follow camera.',m:true},
  {s:'#plate',t:'Print plate',x:'Pack several pieces onto one build plate, then export the whole plate.'},
  {s:'#exp',t:'Export your STL',x:'Single pieces download as one STL. A layout downloads as a zip with one clearly named STL per piece.'},
  {c:1,t:'Have fun!',x:'Reopen this tour any time with the “? Tour” button at the top.'}];
 let i=-1,orig=false,bk,sp,tp;
 const vis=e=>e&&e.getClientRects().length>0;
-function end(){try{localStorage.setItem('tam_tour','1')}catch(_){}[bk,sp,tp].forEach(e=>e&&e.remove());bk=sp=tp=null;document.removeEventListener('keydown',key,true);removeEventListener('resize',place);if(i>=0){setMode(orig)}i=-1}
+function end(){try{localStorage.setItem('tam_tour','1')}catch(_){}[bk,sp,tp].forEach(e=>e&&e.remove());$('panel').classList.remove('open');bk=sp=tp=null;document.removeEventListener('keydown',key,true);removeEventListener('resize',place);if(i>=0){setMode(orig)}i=-1}
 function key(e){if(e.key==='Escape')end();else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}}
 function go(d){const n=i+d;if(n>=STEPS.length){end();return}show(Math.max(0,n),d||1)}
 function show(n,d){const S=STEPS[n];if(S.m!==undefined&&st.LM!==S.m)setMode(S.m);
  const el=S.s?document.querySelector(S.s):null;if(S.s&&!vis(el)){const nn=n+d;if(nn<0||nn>=STEPS.length){end();return}return show(nn,d)}
- i=n;if(el)el.scrollIntoView({block:'center'});place()}
+ i=n;if(document.body.classList.contains('touch'))$('panel').classList.toggle('open',!!(el&&el.closest('.panel')));if(el)el.scrollIntoView({block:'center'});place()}
 function place(){if(i<0)return;const S=STEPS[i],el=S.s?document.querySelector(S.s):null,W=innerWidth,H=innerHeight;
  if(!bk){bk=document.createElement('div');bk.id='tkb';sp=document.createElement('div');sp.id='tks';tp=document.createElement('div');tp.id='tkt';tp.setAttribute('role','dialog');document.body.append(bk,sp,tp);document.addEventListener('keydown',key,true);addEventListener('resize',place)}
  tp.innerHTML='<h3></h3><p></p><div class="tf"><button class="sk" type="button">Skip</button><span></span><button type="button" class="bk">Back</button><button type="button" class="go go1"></button></div>';
@@ -516,5 +639,45 @@ function place(){if(i<0)return;const S=STEPS[i],el=S.s?document.querySelector(S.
 function start(){if(i>=0)return;orig=st.LM;i=0;show(0,1)}
 $('tour').onclick=start;
 try{if(!localStorage.getItem('tam_tour'))setTimeout(start,700)}catch(_){setTimeout(start,700)}
+})();
+
+// ---- touch layout ----
+(function(){
+const B=document.body,mq=matchMedia('(pointer:coarse)');let ui=null;try{ui=localStorage.getItem('tam_ui')}catch(_){}
+function want(){return ui?ui==='touch':!!(mq.matches||innerWidth<=820)}
+function apply(){const t=want();B.classList.toggle('touch',t);$('uitog').textContent=t?'Desktop layout':'Touch layout';if(!t)$('panel').classList.remove('open');fit()}
+$('uitog').onclick=()=>{ui=B.classList.contains('touch')?'desk':'touch';try{localStorage.setItem('tam_ui',ui)}catch(_){}apply()};
+addEventListener('resize',()=>{if(!ui)apply()});
+$('bSet').onclick=()=>$('panel').classList.toggle('open');$('sheetx').onclick=()=>$('panel').classList.remove('open');
+$('tmS').onclick=()=>setMode(false);$('tmT').onclick=()=>setMode(true);$('texp').onclick=()=>$('exp').click();
+[['bUndo','lyu'],['bAdd','lya'],['bFin','lyf'],['bRun','lyt'],['bPlate','pla'],['bExp','exp']].forEach(([a,b])=>$(a).onclick=()=>$(b).click());
+document.querySelectorAll('#trail button').forEach(b=>b.onclick=()=>{$('shp').value=b.dataset.s;$('shp').dispatchEvent(new Event('input'))});
+let lastMsg='',tt=0;
+setInterval(()=>{B.classList.toggle('lm',!!st.LM);$('tmS').classList.toggle('on',!st.LM);$('tmT').classList.toggle('on',!!st.LM);
+ document.querySelectorAll('#trail button').forEach(b=>b.classList.toggle('on',b.dataset.s===st.T));
+ $('bRun').textContent=TR.on?'■ Stop':'▶ Train';
+ const lys=$('lys').textContent;$('tstat').textContent=st.LM?lys.split(/\.\s/).slice(0,2).join('. ')+'.':'';
+ const m=$('msg').textContent;if(m&&m!==lastMsg){lastMsg=m;tt=Date.now();$('toast').textContent=m;$('toast').classList.add('show')}if(Date.now()-tt>6000)$('toast').classList.remove('show')},200);
+apply();
+})();
+
+// quick settings strip (touch layout): only the controls that belong to the selected shape
+(function(){
+const QS={S:['len','rise','ea','eb'],U:['len','tns','tnh','ea','eb'],C:['rad','ang','dir','rise','ea','eb'],F:['rise','ea','eb'],Y:['ang','dir','ys','yt','ycn','ea','eb','ec'],P:['pierh','pierd','pierl']};
+const QL={len:['Length','mm'],rise:['Rise','mm'],ea:['Left end'],eb:['Right end'],rad:['Radius'],ang:['Sweep','°'],dir:['Turns'],tns:['Style'],tnh:['Clearance','mm'],ys:['Stem','mm'],yt:['Branch','mm'],ycn:['Continues'],ec:['Curved end'],pierh:['Height','mm'],pierd:['Slot depth','mm'],pierl:['Length','mm']};
+let key=null;
+function build(){const q=$('qs');q.innerHTML='';(QS[st.T]||[]).forEach(id=>{const src=$(id),c=document.createElement('div'),lab=document.createElement('div'),sp=document.createElement('span'),o=document.createElement('output');c.className='qc';lab.className='ql';sp.textContent=QL[id][0];lab.append(sp,o);
+ let inp;if(src.tagName==='SELECT'){inp=document.createElement('select');inp.innerHTML=src.innerHTML}else{inp=document.createElement('input');inp.type='range'}
+ inp.addEventListener('input',()=>{src.value=inp.value;src.dispatchEvent(new Event('input',{bubbles:true}))});c.append(lab,inp);c._s={src,inp,o,u:QL[id][1]||''};q.appendChild(c)});q.scrollLeft=0}
+function sync(){const on=document.body.classList.contains('touch')&&!$('panel').classList.contains('open')&&(QS[st.T]||[]).length>0;$('qw').style.display=on?'block':'none';if(!on)return;
+ if(key!==st.T){key=st.T;build()}
+ document.querySelectorAll('#qs .qc').forEach(c=>{const{src,inp,o,u}=c._s,rg=inp.tagName==='INPUT';
+  if(rg)['min','max','step'].forEach(k=>{if(inp[k]!==src[k])inp[k]=src[k]});
+  if(document.activeElement!==inp&&inp.value!==src.value)inp.value=src.value;
+  const ok=src.closest('label')?src.closest('label').style.display!=='none':true;c.style.display=ok?'':'none';
+  o.textContent=rg?src.value+' '+u:''})}
+function arrows(){const q=$('qs'),l=q.scrollLeft>6,r=q.scrollLeft+q.clientWidth<q.scrollWidth-6;$('qL').style.display=l?'flex':'none';$('qR').style.display=r?'flex':'none'}
+$('qL').className=$('qR').className='qa';$('qL').onclick=()=>$('qs').scrollBy({left:-190,behavior:'smooth'});$('qR').onclick=()=>$('qs').scrollBy({left:190,behavior:'smooth'});$('qs').addEventListener('scroll',arrows);
+setInterval(()=>{sync();arrows()},150);
 })();
 </script></body></html>
