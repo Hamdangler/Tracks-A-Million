@@ -113,7 +113,7 @@ details[open]>summary{margin-bottom:4px}
 <label>Slot depth <output id="pierdv"></output><input id="pierd" type="range" min="3" max="12" step="1" value="6"></label>
 <label>Length along track <output id="pierlv"></output><input id="pierl" type="range" min="15" max="80" step="1" value="30"></label>
 <label>Width <output id="pierwv"></output><input id="pierw" type="range" min="56" max="120" step="1" value="64"></label>
-<label>Body<select id="pierc"><option value="1">Open truss</option><option value="3">Arch (two pillars)</option><option value="0">Solid</option></select></label>
+<label>Body<select id="pierc"><option value="1">Open truss</option><option value="2">Light truss (thin struts)</option><option value="3">Arch (two pillars)</option><option value="4">Light arch (thin pillars)</option><option value="0">Solid</option></select></label>
 <label>Brim width <output id="pierbv"></output><input id="pierb" type="range" min="0" max="30" step="1" value="12"></label>
 <label>Foot flare <output id="pierfv"></output><input id="pierf" type="range" min="0" max="30" step="1" value="12"></label>
 </div>
@@ -448,7 +448,7 @@ function pierPlan(){const out=[];if(!st.LP||!st.LY.length)return out;const L=st.
   if(s.z>=10&&!p.H&&p.L>160){const m=fAt(p,.5),q=W(s,m.x,m.y);out.push({x:q[0],y:q[1],h:s.h+m.h,z:s.z})}
   [0,1].forEach(ex=>{if(ex&&p.T!=='Y')return;if(K[i][ex]>=0)return;const po=PS[i].e[ex];if(po.z>=10&&!(ex===0&&p.H&&p.S)){const d=st.PL/2+2;out.push({x:po.x-Math.cos(po.h)*d,y:po.y-Math.sin(po.h)*d,h:po.h,z:po.z})}})});
  return out}
-function archHoles(Hh,Wp){const ri=Wp/2-10,th=42*Math.PI/180,web=8,k=1/Math.sin(th),tot=Hh-8;if(ri<8||tot<k*8)return[];
+function archHoles(Hh,Wp,web=8){const ri=Wp/2-web-2,th=42*Math.PI/180,k=1/Math.sin(th),tot=Hh-8;if(ri<8||tot<k*8)return[];
  let n=Math.max(1,Math.round((tot+web)/(web+2.7*ri))),ho=(tot-(n-1)*web)/n,r=Math.min(ri,ho/k);
  while(n>1&&r<8){n--;ho=(tot-(n-1)*web)/n;r=Math.min(ri,ho/k)}if(r<8)return[];
  const v=ho-k*r,out=[];for(let i=0;i<n;i++){const z0=2+i*(ho+web),zc=z0+v,pts=[[-r,z0],[r,z0],[r,zc]];for(let j=1;j<=8;j++){const a=th*j/8;pts.push([r*Math.cos(a),zc+r*Math.sin(a)])}pts.push([0,zc+r*k]);for(let j=8;j>=1;j--){const a=th*j/8;pts.push([-r*Math.cos(a),zc+r*Math.sin(a)])}pts.push([-r,zc]);out.push(pts)}return out}
@@ -459,12 +459,12 @@ function pierCuts(Hh,Wp,Wf,dm){const CL=ClipperLib,t=4,I=a=>a.map(q=>({X:Math.ro
  const diff=(s,c)=>{const k=new CL.Clipper();k.AddPaths(s,CL.PolyType.ptSubject,true);k.AddPaths(c,CL.PolyType.ptClip,true);const o=[];k.Execute(CL.ClipType.ctDifference,o,CL.PolyFillType.pftNonZero,CL.PolyFillType.pftNonZero);return o};
  for(const b of[24,16,10]){const h=b/2*Math.tan(th);for(let z=t;z<Hh;z+=3)for(let y=-Wf/2;y<=Wf/2;y+=3){const T=[[y-b/2,z],[y+b/2,z],[y,z+h]],tp=ccw(T);if(!diff([tp],free).length){out.push(T);const o=new CL.ClipperOffset(),inf=[];o.AddPath(tp,CL.JoinType.jtMiter,CL.EndType.etClosedPolygon);o.Execute(inf,t*1000);free=diff(free,inf)}}}
  return out}
-function pierGeos(hp){const Hp=hp||st.PH,sw=40+2*Math.max(st.c,.1),Wp=st.PW,Wf=Wp+2*st.PF,Ht=Hp+st.PD,tb=2,bw=8,Hh=Hp-6,fr=frames({T:'S',L:st.PL},1),out=[];
+function pierGeos(hp){const Hp=hp||st.PH,sw=40+2*Math.max(st.c,.1),Wp=st.PW,Wf=Wp+2*st.PF,Ht=Hp+st.PD,tb=2,lt=st.PC===2||st.PC===4,ar=st.PC===3||st.PC===4,bw=lt?5:8,Hh=Hp-6,fr=frames({T:'S',L:st.PL},1),out=[];
  out.push(sweep([[-Wp/2,Hh],[Wp/2,Hh],[Wp/2,Ht],[sw/2,Ht],[sw/2,Hp],[-sw/2,Hp],[-sw/2,Ht],[-Wp/2,Ht]],fr));
- const tr=[[-Wf/2,0],[Wf/2,0],[Wp/2,Hh+1],[-Wp/2,Hh+1]],m=6,gp=8,wmax=Wp/2-bw-2,n0=Math.max(1,Math.round((Hh-2*m+gp)/(2.2*wmax+gp))),w=Math.min(wmax,(Hh-2*m-(n0-1)*gp)/(2.2*n0)),hh=w*1.1,n=(st.PC&&(st.PC===3||w>=8))?n0:0;
+ const tr=[[-Wf/2,0],[Wf/2,0],[Wp/2,Hh+1],[-Wp/2,Hh+1]],m=lt?4:6,gp=lt?6:8,wmax=Wp/2-bw-2,n0=Math.max(1,Math.round((Hh-2*m+gp)/(2.2*wmax+gp))),w=Math.min(wmax,(Hh-2*m-(n0-1)*gp)/(2.2*n0)),hh=w*1.1,n=(st.PC&&(ar||w>=8))?n0:0;
  if(!n)out.push(sweep(tr,fr));
  else{const s=new THREE.Shape(tr.map(p=>new THREE.Vector2(p[0],p[1])));
-  const dm=st.PC===3?archHoles(Hh,Wp):[];if(st.PC!==3)for(let i=0;i<n;i++){const zc=n===1?Hh/2:m+hh+i*(2*hh+gp);dm.push([[0,zc-hh],[w,zc],[0,zc+hh],[-w,zc]])}dm.forEach(d=>s.holes.push(new THREE.Path(d.map(p=>new THREE.Vector2(p[0],p[1])))));
+  const dm=ar?archHoles(Hh,Wp,bw):[];if(!ar)for(let i=0;i<n;i++){const zc=n===1?Hh/2:m+hh+i*(2*hh+gp);dm.push([[0,zc-hh],[w,zc],[0,zc+hh],[-w,zc]])}dm.forEach(d=>s.holes.push(new THREE.Path(d.map(p=>new THREE.Vector2(p[0],p[1])))));
   const e=new THREE.ExtrudeGeometry(s,{depth:st.PL,bevelEnabled:false});e.applyMatrix4(new THREE.Matrix4().set(0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1));out.push(e)}
  if(st.PB>0){const b=sweep([[-Wf/2-st.PB,0],[Wf/2+st.PB,0],[Wf/2+st.PB,tb],[-Wf/2-st.PB,tb]],frames({T:'S',L:st.PL+2*st.PB},1));b.translate(-st.PB,0,0);out.push(b)}
  return out}
